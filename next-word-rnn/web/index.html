@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="RNN yordamida o‘zbekcha matnning keyingi so‘zini bashorat qiling.">
+  <title>NextWord — Matnni davom ettiring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="/" aria-label="NextWord bosh sahifa"><span class="brand-icon">N<span>·</span></span><span>nextword</span></a>
+    <div class="top-meta"><span class="live-dot"></span><span id="model-status">AI model tayyor</span><span class="top-divider"></span><span class="top-label">RNN LAB</span></div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="sparkle">✳</span> TIL MODELI · RNN</div>
+        <h1>Fikringizni<br><span>davom ettiring.</span></h1>
+        <p class="hero-desc">Bir necha so‘z yozing. Neyron tarmoq matningizga mos keyingi so‘zlarni taklif qiladi.</p>
+        <div class="hero-note"><span class="note-icon">↳</span> O‘zbekcha matnlar uchun yaratilgan</div>
+      </div>
+      <div class="orbit-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="orbit-core"><span>N</span><i></i></div>
+        <span class="orbit-node node-a">RNN</span><span class="orbit-node node-b">AI</span><span class="orbit-node node-c">UZ</span>
+        <span class="orbit-star star-a">✦</span><span class="orbit-star star-b">✧</span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="So‘z bashorati">
+      <div class="input-panel card">
+        <div class="panel-head"><div><div class="step-label">01 <span>·</span> KIRITISH</div><h2>Matn konteksti</h2></div><button id="clear-button" class="quiet-button" type="button">Tozalash <span>↗</span></button></div>
+        <label class="sr-only" for="prompt">Bashorat uchun matn</label>
+        <div class="editor-wrap"><textarea id="prompt" maxlength="2000" placeholder="Masalan: suniy intellekt..." spellcheck="false">suniy intellekt</textarea><div class="editor-bottom"><span class="editor-hint"><span class="keyboard-icon">⌨</span> Matn kiriting yoki namuna tanlang</span><span id="char-count">16 / 2000</span></div></div>
+        <div class="examples"><span class="examples-title">NAMUNA</span><button class="example-chip" data-text="bugungi havo">bugungi havo</button><button class="example-chip" data-text="suniy intellekt">suniy intellekt</button><button class="example-chip" data-text="matnni qayta ishlashda">matnni qayta ishlashda</button></div>
+        <div class="action-row"><label class="topk-label" for="top-k">Variantlar <select id="top-k"><option value="3">3 ta</option><option value="5" selected>5 ta</option><option value="8">8 ta</option></select></label><button id="predict-button" class="primary-button" type="button"><span>Keyingi so‘zni topish</span><span class="button-arrow">↗</span></button></div>
+      </div>
+
+      <div class="result-panel card" id="result-panel">
+        <div class="panel-head"><div><div class="step-label">02 <span>·</span> BASHORAT</div><h2>Davomi qanday?</h2></div><div class="result-mark">✳</div></div>
+        <div id="empty-state" class="empty-state"><div class="empty-visual"><span class="empty-line line-one"></span><span class="empty-line line-two"></span><span class="empty-cursor"></span><span class="empty-spark">✦</span></div><strong>Keyingi so‘z shu yerda</strong><p>Matn kiriting va bashorat tugmasini bosing.</p></div>
+        <div id="loading-state" class="loading-state" hidden><span class="loader"></span><span>Matn tahlil qilinmoqda</span></div>
+        <div id="results" class="results" hidden><div class="best-result"><div class="best-meta"><span>ENG YUQORI EHTIMOL</span><span class="best-percent" id="best-percent"></span></div><div class="best-word-row"><span id="best-word" class="best-word"></span><span class="best-arrow">↗</span></div></div><div class="suggestions-head"><span>BOSHQA TAXMINLAR</span><span>EHTIMOL</span></div><div id="suggestions-list" class="suggestions-list"></div><div id="mode-note" class="mode-note"></div></div>
+        <div id="error-state" class="error-state" hidden></div>
+        <div class="result-foot"><span><span class="tiny-orb"></span> Til modeli javobi</span><span>SO‘Z DARAJASIDA</span></div>
+      </div>
+    </section>
+
+    <section class="how-section"><div class="how-heading"><div><div class="step-label">QISQACHA</div><h2>U qanday ishlaydi?</h2></div><span class="how-caption">Uch qadamda matn davomi</span></div><div class="how-grid"><article class="how-card"><div class="how-icon icon-purple">Aa</div><div><h3>Matn tokenlarga bo‘linadi</h3><p>Kiritilgan gap so‘z birliklariga ajratiladi.</p></div><span class="how-number">01</span></article><article class="how-card"><div class="how-icon icon-blue">⌁</div><div><h3>RNN kontekstni o‘rganadi</h3><p>Ketma-ketlikdagi oldingi so‘zlar hisobga olinadi.</p></div><span class="how-number">02</span></article><article class="how-card"><div class="how-icon icon-green">✳</div><div><h3>Ehtimoliy so‘zlar chiqadi</h3><p>Model mos davomlarni tartib bilan ko‘rsatadi.</p></div><span class="how-number">03</span></article></div></section>
+    <footer><a class="brand footer-brand" href="/"><span class="brand-icon">N<span>·</span></span><span>nextword</span></a><span>O‘zbekcha matn uchun kichik RNN tajribasi</span><span class="footer-year">RNN · NLP</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

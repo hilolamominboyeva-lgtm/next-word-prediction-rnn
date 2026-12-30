@@ -1,0 +1,44 @@
+suniy intellekt bugungi kunda juda tez rivojlanmoqda.
+suniy intellekt insonlarga murakkab vazifalarni bajarishda yordam beradi.
+mashinali organish kompyuterga malumotlardan qonuniyatlarni topishni orgatadi.
+neyron tarmoqlar inson miyasidagi boglanishlardan ilhomlangan matematik modellardir.
+recurrent neyron tarmoq ketma ket malumotlar bilan ishlash uchun ishlatiladi.
+oddiy rnn oldingi sozlar haqidagi axborotni yashirin holatda saqlaydi.
+matnni qayta ishlashda sozlar avval tokenlarga ajratiladi.
+model matndagi kontekstni organib keyingi soz ehtimolini hisoblaydi.
+katta va sifatli matn toplami modelning lugatini boyitadi.
+model qanchalik kop misol korsa til tuzilishini shunchalik yaxshi organadi.
+uzbek tilida ham suniy intellekt loyihalarini yaratish mumkin.
+talaba python yordamida neyron tarmoq modelini oqitadi.
+python dasturlash tili mashinali organish uchun keng ishlatiladi.
+torch kutubxonasi chuqur organish modellarini yaratishga yordam beradi.
+streamlit model uchun sodda veb interfeys yaratadi.
+matn ketma ketligidan keyin keladigan soz bashorat qilinadi.
+keyingi soz bashorati til modellarining asosiy vazifalaridan biridir.
+model berilgan kontekst uchun bir nechta ehtimoliy sozlarni korsatadi.
+eng katta ehtimolga ega soz modelning asosiy bashoratidir.
+malumot va model sifati bashorat natijasiga tasir qiladi.
+bugungi havo yaxshi.
+bugungi havo yomon.
+bugungi havo yaxshi va quyoshli.
+bugungi havo yomon va yomgirli.
+bugun havo yaxshi.
+bugun havo yomon.
+havo bugun yaxshi.
+havo bugun yomon.
+ob havo yaxshi.
+ob havo yomon.
+bugungi havo yaxshi.
+bugungi havo yaxshi.
+bugungi havo yomon.
+bugungi havo yomon.
+bugun havo yaxshi.
+bugun havo yomon.
+suniy intellekt bugungi kunda juda tez rivojlanmoqda.
+suniy intellekt insonlarga murakkab vazifalarni bajarishda yordam beradi.
+mashinali organish kompyuterga malumotlardan qonuniyatlarni topishni orgatadi.
+neyron tarmoqlar inson miyasidagi boglanishlardan ilhomlangan matematik modellardir.
+recurrent neyron tarmoq ketma ket malumotlar bilan ishlash uchun ishlatiladi.
+oddiy rnn oldingi sozlar haqidagi axborotni yashirin holatda saqlaydi.
+matnni qayta ishlashda sozlar avval tokenlarga ajratiladi.
+model matndagi kontekstni organib keyingi soz ehtimolini hisoblaydi.
